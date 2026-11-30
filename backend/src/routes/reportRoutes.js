@@ -1,14 +1,8 @@
 import express from 'express';
-
-import {
-    getReportByMonth,
-    getReportByDateRange
-} from '../controllers/reportController.js';
+import { requireAuth } from '../middleware/authMiddleware.js';
+import { getReportByMonth, getReportByDateRange } from '../controllers/reportController.js';
 
 const router = express.Router();
-
-router.get('/monthly', getReportByMonth);
-
-router.get('/', getReportByDateRange);
-
+router.get('/monthly', requireAuth, getReportByMonth);
+router.get('/', requireAuth, getReportByDateRange);
 export default router;
