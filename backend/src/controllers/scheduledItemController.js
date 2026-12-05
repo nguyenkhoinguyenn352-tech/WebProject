@@ -4,6 +4,8 @@ import {
     modifyScheduledItem,
     removeScheduledItem
 } from '../models/scheduledItemModel.js';
+import { ownsGroup } from '../models/groupModel.js';
+import { validOwnedGroup } from '../utils/validation.js';
 
 const getScheduledItems = async (req, res) => {
     const items = await getAllScheduledItems(
@@ -14,6 +16,9 @@ const getScheduledItems = async (req, res) => {
 };
 
 const postScheduledItem = async (req, res) => {
+    if (!(await validOwnedGroup(req.body.group_id, req.user.user_id, ownsGroup))) {
+        return res.status(400).json({ error: 'Invalid group for this account' });
+    }
     const item = {
         ...req.body,
         user_id: req.user.user_id
@@ -28,6 +33,9 @@ const postScheduledItem = async (req, res) => {
 };
 
 const putScheduledItem = async (req, res) => {
+    if (!(await validOwnedGroup(req.body.group_id, req.user.user_id, ownsGroup))) {
+        return res.status(400).json({ error: 'Invalid group for this account' });
+    }
     const success = await modifyScheduledItem(
         req.body,
         req.params.id,
