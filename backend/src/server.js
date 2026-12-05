@@ -15,8 +15,24 @@ const port = process.env.PORT || 3000;
 
 
 // Middleware
-app.use(cors());
+const allowedOrigins = new Set([
+    'https://webproject-frontend-app-2jtd.vercel.app',
+    'http://localhost:63342',
+    'http://127.0.0.1:63342'
+]);
+
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.has(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(null, false);
+    }
+}));
+
 app.use(express.json());
+
 
 
 // Routes
@@ -37,25 +53,29 @@ app.get('/', (req, res) => {
 
 
 // Test database connection
-app.get('/api/test-db', async (req, res) => {
-    try {
-        const [rows] = await pool.execute(
-            'SELECT 1 AS result'
-        );
 
-        res.json({
-            message: 'Database connection successful',
-            result: rows[0].result
-        });
+// Test database connection (development only)
+if (process.env.NODE_ENV !== 'production') {
+    app.get('/api/test-db', async (req, res) => {
+        try {
+            const [rows] = await pool.execute(
+                'SELECT 1 AS result'
+            );
 
-    } catch (error) {
-        console.error(error);
+            res.json({
+                message: 'Database connection successful',
+                result: rows[0].result
+            });
 
-        res.status(500).json({
-            error: 'Database connection failed'
-        });
-    }
-});
+        } catch (error) {
+            console.error(error);
+
+            res.status(500).json({
+                error: 'Database connection failed'
+            });
+        }
+    });
+}
 
 
 // Start server
