@@ -1,6 +1,6 @@
 # Work Logger
 
-**Lecturer Activity Tracking & Reporting**  
+**Lecturer Activity Tracking & Reporting**
 *Record activities. Track hours. Simplify reports.*
 
 Developed by **Dat & Nguyen** for a Web Development project.
@@ -15,9 +15,10 @@ Lecturers may be responsible for classes, meetings, projects, and other academic
 
 - **Google Sign-In:** Authorized users can sign in with their Google accounts.
 - **Dashboard:** View an overview of scheduled tasks and work logs.
-- **Scheduled Tasks:** Create, view, edit, and delete planned activities, such as classes, meetings, and projects.
-- **Work Logs:** Record completed activities with dates, working hours, categories, subcategories, and descriptions. Users can edit or delete their records.
-- **Reports & Copy:** Select a date range, generate a report from recorded work logs, review hours organized by category, and copy report content for submission.
+- **Groups:** Create, edit, and delete course/project groups (e.g. COS10009 or a research project). A group code is optional.
+- **Scheduled Tasks:** Create, view, edit, and delete planned activities, optionally assigning them to a group.
+- **Work Logs:** Record completed activities with dates, hours, categories, descriptions, an optional group, and an activity name (e.g. Deliver Lectures). Users can edit or delete records.
+- **Reports & Copy:** Select a date range and generate reports from Work Logs. Grouped records are summarized by course/project and activity name; ungrouped records retain the original category reports. Both report types have Copy buttons.
 - **User-Specific Data Access:** Authenticated users can access their own records; protected backend requests use JWT authentication and user-specific database queries.
 
 **Important:** Scheduled Tasks are for planning, while Work Logs record completed work. Reports are generated from **Work Logs**, not from Scheduled Tasks.
@@ -41,26 +42,31 @@ Lecturers may be responsible for classes, meetings, projects, and other academic
    - Review the overview of your scheduled tasks and recorded work.
    - Use the navigation menu to open the main features.
 
-3. **Test Scheduled Tasks**
+3. **Test Groups**
+   - Open **Groups**, create a **Course** named `Programming` with group code `COS10009`.
+   - Edit the group name to test updates. Keep it for the next steps.
+
+4. **Test Scheduled Tasks**
    - Open **Scheduled Tasks** from the navigation menu.
-   - Enter a task title and the available scheduling information (such as type, category, and dates/times), then add the task.
+   - Enter a task title and the available scheduling information (such as type, category, and dates/times). Optionally select the new `COS10009` group; then add the task.
    - Confirm that it appears in **Your Schedule**.
    - Try **Edit** to update it and **Delete** to remove a test task.
 
-4. **Test Work Logs**
+5. **Test Work Logs**
    - Open **Work Logs**.
-   - Enter a work date, working hours, category/subcategory, and any relevant details.
+   - Enter a work date, hours, category/subcategory, and description. Select group `COS10009` and type activity name `Deliver Lectures`.
+   - Create a second log in the same group with the same activity name and a different date. Those hours will be combined in the group report.
    - Add the work log and confirm that it appears under **Recorded Work**.
    - Try **Edit** and **Delete** to check record management.
 
-5. **Test Reports & Copy**
+6. **Test Reports & Copy**
    - Open **Reports**.
    - Choose a **From** and **To** date range that includes the date of your saved work log.
    - Click **Generate Report**.
-   - Check the grouped activities and total recorded hours.
-   - Click **Copy** on a report section, then paste the copied text into a text editor to verify the result.
+   - Confirm the `COS10009` group totals the hours of the two Deliver Lectures logs; other ungrouped logs still appear under their original categories.
+   - Click **Copy** on the group report or an ungrouped category report, then paste the copied text into a text editor to verify the result.
 
-6. **Log out**
+7. **Log out**
    - Use **Logout** in the navigation menu when you have finished testing.
 
 **Testing tip:** To see results in Reports, first create a Work Log and select a reporting period that includes its date. Creating a Scheduled Task alone will not add hours to a report.
@@ -92,9 +98,11 @@ WebProject/
 
 ## 6. Future Development
 
-- Group activities by course or project code.
+- Improve filtering and summaries within course/project groups.
 - Support recurring Scheduled Tasks.
 - Improve usability based on feedback from users and presentation audiences.
+
+For installation and database migration instructions, see [GROUPING_SETUP.md](GROUPING_SETUP.md).
 
 ## 7. Team Members
 

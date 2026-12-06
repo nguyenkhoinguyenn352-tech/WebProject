@@ -130,7 +130,7 @@ nav {
                     rgba(255,255,255,.65),
                     rgba(255,255,255,.05)
             ),
-            url("../images/login-campus.jpg")
+            url("../assets/images/login-campus.jpg")
             center / cover;
 }
 
@@ -363,3 +363,13 @@ textarea {
         width: 100%;
     }
 }
+/* Activity grouping additions */
+.secondary-button { padding: 10px 18px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; color: #111827; }
+.form-actions { gap: 10px; }
+.field-help { color: #6b7280; }
+.group-tag { display: inline-block; color: #9f1239; background: #fff1f2; border-radius: 5px; padding: 3px 7px; font-size: 12px; margin-top: 5px; }
+.report-activity { padding: 12px 0; border-top: 1px solid #e5e7eb; }
+.report-activity p { margin: 4px 0; color: #6b7280; }
+.report-detail { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; color: #4b5563; font-size: 13px; }
+.report-detail span:last-child { text-align: right; }
+@media(max-width:700px) { .report-category-header, .report-detail { align-items: flex-start; } }
