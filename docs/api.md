@@ -72,7 +72,7 @@ Example response:
 ### GET /scheduled-items
 Returns all scheduled items.
 
-**JWT required in current backend:** No
+**JWT required:** Yes
 
 ### POST /scheduled-items
 Creates a scheduled item.
@@ -102,7 +102,7 @@ Success response:
 ### PUT /scheduled-items/:id
 Updates a scheduled item.
 
-**JWT required in current backend:** No
+**JWT required:** Yes
 
 Request body:
 
@@ -126,7 +126,7 @@ Success response:
 ### DELETE /scheduled-items/:id
 Deletes a scheduled item.
 
-**JWT required in current backend:** No
+**JWT required:** Yes
 
 Success response:
 
@@ -141,7 +141,7 @@ Success response:
 ### GET /worklogs
 Returns all active work logs.
 
-**JWT required in current backend:** No
+**JWT required:** Yes
 
 ### POST /worklogs
 Creates a work log.
@@ -176,12 +176,12 @@ Success response:
 ### PUT /worklogs/:id
 Updates an active work log.
 
-**JWT required in current backend:** No
+**JWT required:** Yes
 
 ### DELETE /worklogs/:id
 Soft deletes a work log by setting `deleted_flag = TRUE`.
 
-**JWT required in current backend:** No
+**JWT required:** Yes
 
 Success response:
 
@@ -268,3 +268,28 @@ Response includes:
 - Scheduled task creation and work log creation use the logged-in user's `user_id` from the JWT.
 - Work log deletion uses soft delete.
 - The frontend currently defaults the report period from the 16th of the previous month to the 15th of the current month.
+
+## Activity Groups (upgrade)
+
+All requests require a Bearer JWT and operate only on groups belonging to the signed-in user.
+
+- `GET /groups`: list the signed-in user's groups.
+- `POST /groups`: create a group.
+- `PUT /groups/:id`: edit an owned group.
+- `DELETE /groups/:id`: delete an owned group; linked logs/tasks stay in the database with a null group ID.
+
+Example request body for POST/PUT:
+
+```json
+{ "group_type": "course", "group_name": "Programming", "group_code": "COS10009" }
+```
+
+`group_type` must be `course`, `project`, or `other`. `group_code` is optional but must be unique per user when supplied. Invalid ownership is rejected.
+
+### Existing endpoints after the upgrade
+
+- Scheduled Tasks POST/PUT support optional `group_id` (null or an owned group ID). Their GET returns `group_id`, `group_name`, and `group_code`.
+- Work Logs POST/PUT support optional `group_id` and `activity_name`. If `group_id` is set, a nonempty `activity_name` is required. GET returns group fields.
+- Reports include the new group fields in `work_logs`. The frontend renders a separate group report for grouped logs, while ungrouped logs still use the category/subcategory layout.
+
+**Important:** The optional IDs are verified against the current user on the backend; the frontend's selections do not grant access to another user's records.
