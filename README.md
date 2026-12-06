@@ -108,3 +108,6 @@ For installation and database migration instructions, see [GROUPING_SETUP.md](GR
 
 - **Dat**
 - **Nguyen**
+## 8. AI Usage
+
+ChatGPT was used during development to help troubleshoot technical issues, suggest code improvements, and refine documentation. The team reviewed and tested the suggested solutions before integrating them into the application.
