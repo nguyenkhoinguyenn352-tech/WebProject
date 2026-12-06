@@ -17,9 +17,11 @@ const port = process.env.PORT || 3000;
 // Middleware
 const allowedOrigins = new Set([
     'https://webproject-frontend-app-2jtd.vercel.app',
+    'https://webproject-frontend-app-2jtd-k2mn1gq8r-tctdat2007-lang.vercel.app',
     'http://localhost:63342',
     'http://127.0.0.1:63342'
 ]);
+
 
 app.use(cors({
     origin(origin, callback) {

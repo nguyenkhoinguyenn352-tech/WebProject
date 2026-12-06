@@ -1,6 +1,11 @@
-const API_BASE_URL = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-    ? 'http://localhost:3000/api'
-    : 'https://web-project-ashen-three.vercel.app/api';
+const API_BASE_URL =
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1'
+        ? 'http://localhost:3000/api'
+        : location.hostname.startsWith('webproject-frontend-app-2jtd-')
+            ? 'https://web-project-git-feature-activity-grouping-tctdat2007-lang.vercel.app/api'
+            : 'https://web-project-ashen-three.vercel.app/api';
+
 const GOOGLE_CLIENT_ID = '382501830356-65vgsefid73ilp0l35k2u0a5fmcd45ap.apps.googleusercontent.com';
 
 window.addEventListener('load', () => {

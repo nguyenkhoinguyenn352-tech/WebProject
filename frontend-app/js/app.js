@@ -1,6 +1,10 @@
-const API = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-    ? 'http://localhost:3000/api'
-    : 'https://web-project-ashen-three.vercel.app/api';
+const API =
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1'
+        ? 'http://localhost:3000/api'
+        : location.hostname.startsWith('webproject-frontend-app-2jtd-')
+            ? 'https://web-project-git-feature-activity-grouping-tctdat2007-lang.vercel.app/api'
+            : 'https://web-project-ashen-three.vercel.app/api';
 
 const token = sessionStorage.getItem('token');
 const user = JSON.parse(sessionStorage.getItem('user') || 'null');
