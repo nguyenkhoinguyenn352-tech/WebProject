@@ -18,6 +18,7 @@ const port = process.env.PORT || 3000;
 const allowedOrigins = new Set([
     'https://webproject-frontend-app-2jtd.vercel.app',
     'https://webproject-frontend-app-2jtd-k2mn1gq8r-tctdat2007-lang.vercel.app',
+    'https://webproject-frontend-app-2jtd-git-feature-5ll075-tctdat2007-lang.vercel.app',
     'http://localhost:63342',
     'http://127.0.0.1:63342'
 ]);
